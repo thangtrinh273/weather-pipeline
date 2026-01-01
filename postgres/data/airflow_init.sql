@@ -1,0 +1,6 @@
+-- Create Airflow database and user
+CREATE USER airflow WITH PASSWORD 'airflow';
+CREATE DATABASE airflow OWNER airflow;
+
+-- Grant necessary privileges
+GRANT ALL PRIVILEGES ON DATABASE airflow TO airflow;
