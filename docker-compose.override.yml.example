@@ -1,0 +1,25 @@
+# Docker Compose Override for Development
+# Copy this file to docker-compose.override.yml to use
+# This file is gitignored and can contain local customizations
+
+version: '3.8'
+
+services:
+  af:
+    # Uncomment to enable debug mode
+    # environment:
+    #   AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'false'
+    #   AIRFLOW__WEBSERVER__EXPOSE_CONFIG: 'true'
+    
+    # Uncomment to change schedule to run every 5 minutes for testing
+    # volumes:
+    #   - ./airflow/dags/orchestrator.py:/opt/airflow/dags/orchestrator.py
+    
+  db:
+    # Uncomment to expose PostgreSQL on a different port
+    # ports:
+    #   - "5433:5432"
+    
+    # Uncomment to persist data in a specific location
+    # volumes:
+    #   - /path/to/your/data:/var/lib/postgresql/data
